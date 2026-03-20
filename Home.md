@@ -1,6 +1,6 @@
 # A-Dash Wiki
 
-Welcome to the A-Dash documentation wiki. This is a work in progress currently.
+Welcome to the A-Dash documentation Wiki. This is a work in progress currently.
 
 ## Contents
 
