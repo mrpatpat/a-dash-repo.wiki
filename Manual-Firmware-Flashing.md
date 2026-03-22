@@ -9,34 +9,28 @@ This guide explains how to manually flash firmware to A-Dash devices. This is ty
 
 - A-Dash Studio installed (contains the firmware binaries)
 - USB cable to connect the device to your computer
-- Web browser (Chrome, Edge, or Opera recommended)
 
 ## Firmware Files Location
 
 After installing A-Dash Studio, firmware files are located at:
 
 ```
-C:\Program Files\A-Dash Studio\firmware\display\
+C:\Program Files\A-Dash Studio\firmware
 ```
 
-Each device type has its own folder:
-- `waveshare-esp32s3-5b/` - 5-inch display
-- `waveshare-esp32s3-7b/` - 7-inch display
-
-Each folder contains three files:
 | File | Flash Address | Description |
 |------|---------------|-------------|
 | `bootloader.bin` | 0x0 | ESP32 bootloader |
 | `partition-table.bin` | 0x8000 | Partition layout |
 | `app.bin` | 0x10000 | Application firmware |
 
-## Method 1: Web-Based Flashing (Recommended)
+## Method 1: Web-Based Flashing (Recommended) 
 
 The easiest way to flash is using the ESP Web Flasher:
 
-1. Open https://esptool.spacehuhn.com/ in Chrome, Edge, or Opera
+1. Update your Studio and open https://esptool.spacehuhn.com/ in Chrome, Edge, or Opera
 
-2. Connect your device via USB
+2. Connect your device via USB and put it into boot mode: hold the boot button closest to the usb port, then press the reset button furthest from the usb port. You should see a black screen.
 
 3. Click **Connect** and select the device's COM port
 
@@ -44,28 +38,13 @@ The easiest way to flash is using the ESP Web Flasher:
    - Click **Add File**, set address to `0x0`, select `bootloader.bin`
    - Click **Add File**, set address to `0x8000`, select `partition-table.bin`
    - Click **Add File**, set address to `0x10000`, select `app.bin`
+   - delete any other entries
 
 5. Click **Program** to start flashing
 
 6. Wait for the process to complete, then disconnect and reboot the device
 
-## Method 2: Command Line (esptool.py)
-
-If you have Python and esptool installed:
-
-```bash
-# Install esptool if not already installed
-pip install esptool
-
-# Flash the device (replace COM3 with your port)
-esptool.py --chip esp32s3 --port COM3 --baud 921600 \
-    write_flash \
-    0x0 bootloader.bin \
-    0x8000 partition-table.bin \
-    0x10000 app.bin
-```
-
-## Method 3: SD Card Flashing (OTA Update)
+## Method 2: SD Card Flashing (OTA Update)
 
 For devices that can still boot but need a firmware update:
 
