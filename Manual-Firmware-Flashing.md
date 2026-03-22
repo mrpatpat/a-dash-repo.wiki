@@ -15,7 +15,7 @@ This guide explains how to manually flash firmware to A-Dash devices. This is ty
 After installing A-Dash Studio, firmware files are located at:
 
 ```
-C:\Program Files\A-Dash Studio\firmware
+C:\Program Files\A-Dash Studio\firmware\display\waveshare-esp32s3-5b
 ```
 
 | File | Flash Address | Description |
