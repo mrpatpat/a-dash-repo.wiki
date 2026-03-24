@@ -1,3 +1,450 @@
 # User Manual
 
-Documentation coming soon.
+Welcome to A-Dash Studio! This manual covers everything you need to know to design, configure, and deploy custom dashboards to your A-Dash display device.
+
+## Table of Contents
+
+1. [Overview](#overview)
+2. [Installation](#installation)
+3. [Connecting Your Device](#connecting-your-device)
+4. [The Editor Interface](#the-editor-interface)
+5. [Creating a Project](#creating-a-project)
+6. [Working with Pages](#working-with-pages)
+7. [Adding and Configuring Widgets](#adding-and-configuring-widgets)
+8. [Device Instances and CAN Signals](#device-instances-and-can-signals)
+9. [Transformations](#transformations)
+10. [Color Management](#color-management)
+11. [Transferring to Your Screen](#transferring-to-your-screen)
+12. [Updating Firmware](#updating-firmware)
+13. [Device Configuration](#device-configuration)
+14. [Live Simulation (Assetto Corsa)](#live-simulation-assetto-corsa)
+15. [Licensing](#licensing)
+
+---
+
+## Overview
+
+**A-Dash Studio** is a Windows desktop application for creating and deploying fully custom dashboards to A-Dash display devices. It provides a WYSIWYG (What You See Is What You Get) editor where you can design multi-page dashboards, bind live CAN bus signals to widgets, define value transformations, and deploy the finished dashboard directly to your screen over USB.
+
+Key capabilities:
+
+- Drag-and-drop dashboard designer with a live preview
+- Support for hundreds of pre-defined CAN signals from popular ECUs and protocols
+- Pre-defined sensor library (NTC thermistors, linear pressure sensors, and more)
+- Custom CAN protocol definitions via JSON or DBC file import
+- Custom sensor definitions
+- Various widgets for displaying values, gauges, buttons, and reference scales
+- Value transformations: linear, lookup table, and discrete mapping
+- Dynamic section coloring with optional flicker effects
+- One-click deployment to connected A-Dash screens (5" and 7")
+- Firmware flashing and OTA (Over-the-Air) update support
+- Live telemetry injection from Assetto Corsa for testing dashboards on your desktop
+
+---
+
+## Installation
+
+Download the latest installer from the [Releases page](https://github.com/mrpatpat/a-dash-repo/releases) and run the setup wizard. A-Dash Studio is a Windows-only application.
+
+After installation, all necessary firmware binaries are placed in:
+
+```
+C:\Program Files\A-Dash Studio\firmware\
+```
+
+---
+
+## Connecting Your Device
+
+1. Connect your A-Dash display to your PC using a USB cable (data-capable, not charge-only).
+2. Launch A-Dash Studio.
+3. In the **status bar** at the bottom of the window, use the **COM port dropdown** to select the device's serial port, then click **Connect**.
+4. The device indicator changes to show the detected device type (e.g., *A-Dash Screen (5")* or *A-Dash Screen (7")*).
+
+> **Tip:** If the device is not detected, see the [Device Connection Troubleshooting](Device-Connection-Troubleshooting) guide.
+
+Once connected you can:
+
+- Transfer a dashboard to the screen *(requires an active license)*
+- Stream live device logs (click **Logs** in the status bar)
+- Update or flash firmware
+- Read and write device configuration
+
+---
+
+## The Editor Interface
+
+The studio window is divided into four main areas:
+
+```
+┌─────────────────────────────────────────────────────────────┐
+│                        Menu Bar                             │
+├──────────────┬──────────────────────────────┬───────────────┤
+│  Page        │                              │               │
+│  Manager     │        Preview Canvas        │   Inspector   │
+│  (left top)  │        (center top)          │   Panel       │
+│              │                              │   (right)     │
+│  Color       ├──────────────────────────────┤               │
+│  Manager     │      Widget Toolbox          │               │
+│  (left btm)  │      (center bottom)         │               │
+├─────────────────────────────────────────────────────────────┤
+│                       Status Bar                            │
+└─────────────────────────────────────────────────────────────┘
+```
+
+### Menu Bar
+
+The top toolbar provides the following actions:
+
+| Section | Button | Action |
+|---------|--------|--------|
+| File | New | Create a new blank project |
+| File | Open | Open an existing `.dui` project file |
+| File | Save | Save the current project |
+| File | Save As | Save to a new file name |
+| Edit | Device Instances | Manage CAN device bindings |
+| Edit | Transformations | Manage value transformation rules |
+| Edit | Custom CAN | Load a custom CAN protocol definition |
+| Help | About | Version information |
+| Help | Check Updates | Look for a newer version |
+| Help | Prerelease | Toggle beta/RC update channel |
+| Help | License | Enter or view license key |
+| Help | Report Bug | Open the issue tracker |
+| Help | Request Feature | Open the feature request form |
+
+### Preview Canvas (Center Top)
+
+The canvas shows a real-time preview of the current page at the actual device resolution. Click any widget to select it. Drag selected widgets to reposition them. If a screen is connected, the preview is also mirrored live to the device.
+
+### Widget Toolbox (Center Bottom)
+
+The toolbox sits below the Preview Canvas and lists the available widget types. Drag any widget from the toolbox onto the **Preview Canvas** to add it to the current page.
+
+### Page Manager (Left Panel, Top)
+
+The Page Manager lists all pages in the project. Click a page to switch to it. Use the **+** button to add a page and the trash icon to delete one.
+
+### Color Manager (Left Panel, Bottom)
+
+Below the Page Manager, the Color Manager displays all named colors defined in the project. Use it to add, edit, or remove colors that widgets can reference.
+
+### Inspector Panel (Right Panel)
+
+When a widget is selected, the Inspector shows all its configurable properties (position, size, color, bound signal, transformation, etc.). Changes take effect immediately in the preview and, if a screen is connected, are mirrored to the device in real time.
+
+### Status Bar (Bottom)
+
+The status bar shows:
+
+- COM port selector and **Connect/Disconnect** button
+- Connected device type indicator
+- **Logs** button (opens live device log stream)
+- **Configure** button (opens device configuration when a screen is connected)
+- **Transfer to Screen** button (appears when a compatible device is connected and a valid license is active)
+
+---
+
+## Creating a Project
+
+1. Click **New** in the menu bar.
+2. A blank project is created with one empty page and a default color palette.
+3. Use **Save** or **Save As** to save your project as a `.dui` file.
+
+Projects are JSON-based files with the `.dui` (Dashboard UI) extension.
+
+---
+
+## Working with Pages
+
+A project can have multiple pages. Each page represents a full-screen layout that the user can navigate between on the device.
+
+**Adding a page:** Click the **+** button in the Page Manager.
+
+**Switching pages:** Click the page name in the Page Manager.
+
+**Setting background color:** Select the page in the Page Manager and choose a background color using the color picker that appears.
+
+**Deleting a page:** Select the page and click the trash icon. You cannot delete the last remaining page.
+
+---
+
+## Adding and Configuring Widgets
+
+### Available Widget Types
+
+| Widget | Description | Binds Signal |
+|--------|-------------|--------------|
+| **Static Label** | Displays a fixed text string | No |
+| **Signal Label** | Displays a live CAN signal value with optional unit | Yes |
+| **Bar Gauge** | Visual horizontal/vertical bar representing a value | Yes |
+| **Action Button** | A tappable button that sends a CAN command or navigates to a page | No |
+| **Static Scale** | A ruler/reference scale with tick marks | No |
+
+### Adding a Widget
+
+1. In the **Widget Toolbox**, locate the widget type you want.
+2. Drag it onto the **Preview Canvas**. The widget is placed at the drop position.
+3. Select the widget on the canvas to open its properties in the **Inspector**.
+
+### Common Properties (All Widgets)
+
+| Property | Description |
+|----------|-------------|
+| **X / Y** | Absolute pixel position on the page |
+| **Width / Height** | Widget dimensions in pixels |
+| **Z-Order** | Render depth (higher = in front) |
+
+### Static Label Properties
+
+| Property | Description |
+|----------|-------------|
+| **Text** | The text to display |
+| **Font Size** | Text size in points |
+| **Color** | Color asset ID for the text |
+| **Horizontal Align** | Left, Center, or Right |
+| **Vertical Align** | Top, Center, or Bottom |
+
+### Signal Label Properties
+
+Inherits all Static Label properties, plus:
+
+| Property | Description |
+|----------|-------------|
+| **Signal** | The CAN signal to display (device instance + signal ID) |
+| **Transformation** | Value transformation to apply before display |
+| **Show Unit** | Whether to show the unit suffix |
+| **Decimal Places** | Number of decimal places |
+| **Sections** | Value-range color rules (see [Color Sections](#color-sections)) |
+
+### Bar Gauge Properties
+
+| Property | Description |
+|----------|-------------|
+| **Signal** | The CAN signal to visualize |
+| **Transformation** | Value transformation to apply |
+| **Min Value** | Value at the empty end of the bar |
+| **Max Value** | Value at the full end of the bar |
+| **Bar Color** | Color asset ID for the filled portion |
+| **Background Color** | Color asset ID for the unfilled portion |
+| **Sections** | Value-range color rules |
+
+### Action Button Properties
+
+| Property | Description |
+|----------|-------------|
+| **Text** | Button label text |
+| **Action Type** | *CAN Command* – sends a CAN frame; *Page Navigate* – switches to another page |
+| **Target Signal / Page** | Signal to trigger, or page to navigate to |
+
+### Static Scale Properties
+
+| Property | Description |
+|----------|-------------|
+| **Tick Count** | Number of tick marks |
+| **Custom Labels** | Optional text labels at tick positions |
+| **Tick Color** | Color asset ID |
+
+### Color Sections
+
+Sections let you change a widget's color dynamically based on the current signal value. For example, a bar gauge can be green below 3000 RPM, yellow between 3000–5000, and red (with flicker) above 5000.
+
+To add a section:
+
+1. Select a Signal Label or Bar Gauge widget.
+2. In the Inspector, scroll to **Sections** and click **Add Section**.
+3. Set the **Min Value**, **Max Value**, and **Color** for that range.
+4. Optionally enable **Flicker** and set the **Flicker Interval** (in ms) for an alert effect.
+
+Sections are evaluated after the numeric transformation and before display formatting.
+
+---
+
+## Device Instances and CAN Signals
+
+A **Device Instance** links a named CAN device to your project. For example, you might add an instance called *"Engine"* that refers to the `generic_obd2` protocol, and another called *"Transmission"* for a custom gearbox ECU.
+
+### Adding a Device Instance
+
+1. Click **Edit → Device Instances** in the menu bar.
+2. Click **Add** in the Device Instances dialog.
+3. Choose a **Device Definition** from the list of supported protocols.
+4. Enter an **Instance Name** (e.g., "Engine").
+5. Optionally set a **Base CAN ID** offset if your device uses a non-standard base address.
+6. Click **Save**.
+
+### Supported CAN Protocols
+
+| Protocol | Description |
+|----------|-------------|
+| `generic_obd2` | OBD-II over CAN (UDS/OBD) |
+| `ecumaster_emublack` | ECUmaster EMU Black engine ECU |
+| `maxxecu` | MaxxECU engine management |
+| `megasquirt` | MegaSquirt fuel injection |
+| `pc_simulators` | Assetto Corsa / rFactor telemetry |
+| `bmw_e46` | BMW E46 3-series CAN |
+| `bmw_e8x_e9x_k-can1` | BMW E90/E91/E92/E93 K-CAN1 |
+| `hardwireelectronics_pdm` | Hardwire Electronics PDM |
+| `adash_can_io_extender` | A-Dash CAN I/O Extender |
+
+### Loading a Custom CAN Protocol
+
+If your ECU or device is not in the list, you can load a custom JSON protocol definition:
+
+1. Click **Edit → Custom CAN** in the menu bar.
+2. Browse to your custom protocol `.json` file.
+3. The protocol's signals will appear in signal pickers alongside the built-in ones.
+
+Refer to the existing files in `can-protocols/definitions/` for the expected JSON format.
+
+### Binding a Signal to a Widget
+
+1. Select a Signal Label or Bar Gauge widget on the canvas.
+2. In the Inspector, click the **Signal** picker.
+3. Choose a **Device Instance** from the left list.
+4. Choose a **Signal** from the right list (filtered by the selected instance).
+5. Click **Select**.
+
+The widget will now display that signal's live value when the dashboard is deployed to the screen or when live simulation is active.
+
+---
+
+## Transformations
+
+Transformations define how a raw CAN signal value is converted into a human-readable display value. Each transformation has two stages:
+
+1. **Numeric Processing** – Converts the raw integer from the CAN frame into an engineering value.
+2. **Display Formatting** – Converts the engineering value into a display string.
+
+### Creating a Transformation
+
+1. Click **Edit → Transformations** in the menu bar.
+2. Click **Add** in the Transformations dialog.
+3. Give the transformation a name (e.g., "Engine Temp").
+4. Configure the numeric and display stages as described below.
+5. Click **Save**.
+
+### Numeric Processing Types
+
+| Type | Description |
+|------|-------------|
+| **Pass-through** | No conversion; raw value is used as-is |
+| **Linear** | `output = raw × factor + offset` |
+| **Lookup Table** | Interpolated table of (input, output) pairs. Useful for non-linear sensors (NTC thermistors, non-linear pressure sensors) |
+
+### Display Formatting Types
+
+| Type | Description | Example Output |
+|------|-------------|----------------|
+| **Simple Unit** | Append a unit string | `3500 RPM` |
+| **Discrete** | Map integer values to text labels | `0 → "Neutral"`, `1 → "Drive"` |
+| **DateTime** | Format a UNIX timestamp | `14:32:45` |
+
+### Assigning a Transformation to a Widget
+
+In the widget **Inspector**, click the **Transformation** picker and select the desired transformation. The preview canvas will immediately reflect the formatted output.
+
+---
+
+## Color Management
+
+Colors are stored as named assets and referenced by widgets using a numeric ID (0–255). This allows you to change a color in one place and have it update across all widgets that use it.
+
+### Adding a Color
+
+1. In the **Color Manager** panel (bottom-right), click **Add Color**.
+2. Enter a name (e.g., "Primary", "Warning Red").
+3. Pick a color using the color picker or enter a hex value.
+4. Click **Save**. The color is assigned an ID automatically.
+
+### Editing a Color
+
+Click any color swatch in the Color Manager to open the editor. Change the name or color value and save.
+
+### Deleting a Color
+
+Select a color and click the trash icon. Colors that are in use by widgets cannot be deleted until those references are removed.
+
+---
+
+## Transferring to Your Screen
+
+Once your dashboard is ready and a compatible screen is connected:
+
+1. Ensure the device shows as connected in the **status bar**.
+2. Click **Transfer to Screen** in the status bar (visible only with an active license and a screen device connected).
+3. A progress dialog shows transfer speed and estimated time.
+4. After a successful transfer, the device automatically reboots and displays your new dashboard.
+
+> **Note:** Transferring requires an active A-Dash Studio license. See [Licensing](#licensing).
+
+---
+
+## Updating Firmware
+
+A-Dash Studio can update the firmware of connected devices in two ways.
+
+### OTA Update (Recommended)
+
+OTA (Over-the-Air) updates transfer the firmware binary directly over the USB serial connection:
+
+1. Click **OTA Update** in the device section of the menu bar.
+2. Browse to the firmware `.bin` file you want to install.
+3. The transfer progress is shown in a dialog.
+4. After the transfer completes, the device reboots and applies the update automatically.
+5. The previous firmware is kept as a fallback partition.
+
+### Flash Firmware (Full Re-flash)
+
+For a complete firmware re-flash (e.g., after a corrupted firmware or partition layout change):
+
+1. Click **Flash FW** in the device section of the menu bar.
+2. Select your device model (5" or 7").
+3. Studio downloads the latest firmware from GitHub if needed.
+4. The flashing sequence runs automatically and the device reboots when done.
+
+For manual flashing using external tools, see [Manual Firmware Flashing](Manual-Firmware-Flashing).
+
+---
+
+## Device Configuration
+
+After connecting a screen, you can read and write its configuration directly from Studio:
+
+1. Click **Configure Screen** in the device section of the menu bar (visible when a screen is connected).
+2. The dialog loads all configuration keys from the device.
+3. Edit any setting (brightness, CAN baud rate, orientation, etc.).
+4. Click **Save**. Studio writes each changed value back to the device, which persists the settings in non-volatile storage.
+
+For a CAN Extender device, click **Configure CAN Extender** instead. The configurable settings are:
+
+| Setting | Description |
+|---------|-------------|
+| CAN ID | Base CAN ID used for messages |
+| Baud Rate | CAN bus speed (250k / 500k / 1M bps) |
+
+---
+
+## Live Simulation (Assetto Corsa)
+
+If you have Assetto Corsa installed, you can inject live telemetry data into a connected A-Dash screen for testing your dashboard without a real car:
+
+1. Open Assetto Corsa and start a session.
+2. In A-Dash Studio, connect to your screen as usual.
+3. The simulation service will automatically detect the running game (the status indicator transitions from *Disabled* → *Scanning* → *Live*).
+4. When *Live*, telemetry data (RPM, throttle, brake, gear, lap times, and more) is injected into the connected screen via the `pc_simulators` protocol.
+
+To use simulator signals in your dashboard, add a Device Instance using the `pc_simulators` device definition and bind its signals to your widgets.
+
+---
+
+## Licensing
+
+Some features — including transferring dashboards to devices — require an active A-Dash Studio license.
+
+1. Click **Help → License** in the menu bar.
+2. Enter your license key in the text field.
+3. Click **Activate**. Studio validates the key online.
+4. Once active, the **Transfer to Screen** button becomes available.
+
+The license state is persisted locally. You do not need to re-enter the key each time you launch Studio.
+
