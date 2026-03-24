@@ -12,13 +12,15 @@ Welcome to A-Dash Studio! This manual covers everything you need to know to desi
 6. [Working with Pages](#working-with-pages)
 7. [Adding and Configuring Widgets](#adding-and-configuring-widgets)
 8. [Device Instances and CAN Signals](#device-instances-and-can-signals)
-9. [Transformations](#transformations)
-10. [Color Management](#color-management)
-11. [Transferring to Your Screen](#transferring-to-your-screen)
-12. [Updating Firmware](#updating-firmware)
-13. [Device Configuration](#device-configuration)
-14. [Live Simulation (Assetto Corsa)](#live-simulation-assetto-corsa)
-15. [Licensing](#licensing)
+9. [Custom Sensor Definitions](#custom-sensor-definitions)
+10. [Transformations](#transformations)
+11. [Color Management](#color-management)
+12. [Transferring to Your Screen](#transferring-to-your-screen)
+13. [Updating Firmware](#updating-firmware)
+14. [Device Configuration](#device-configuration)
+15. [On-Screen Configuration Menu](#on-screen-configuration-menu)
+16. [Live Simulation (Assetto Corsa)](#live-simulation-assetto-corsa)
+17. [Licensing](#licensing)
 
 ---
 
@@ -69,6 +71,12 @@ Once connected you can:
 - Stream live device logs (click **Logs** in the status bar)
 - Update or flash firmware
 - Read and write device configuration
+
+### Auto-Reconnection
+
+> ⚠️ This feature is available in pre-release only.
+
+If the device disconnects unexpectedly (e.g. due to a cable being unplugged or a firmware reboot), A-Dash Studio automatically attempts to reconnect to the last known COM port. The studio will retry up to 15 times at 2-second intervals (~30 seconds total). The status bar reflects the reconnection progress. If reconnection fails, an alert is shown and you can reconnect manually.
 
 ---
 
@@ -177,6 +185,7 @@ A project can have multiple pages. Each page represents a full-screen layout tha
 | **Static Label** | Displays a fixed text string | No |
 | **Signal Label** | Displays a live CAN signal value with optional unit | Yes |
 | **Bar Gauge** | Visual horizontal/vertical bar representing a value | Yes |
+| **Round Gauge** | Circular arc gauge representing a value ⚠️ *pre-release* | Yes |
 | **Action Button** | A tappable button that sends a CAN command or navigates to a page | No |
 | **Static Scale** | A ruler/reference scale with tick marks | No |
 
@@ -222,8 +231,8 @@ Inherits all Static Label properties, plus:
 |----------|-------------|
 | **Signal** | The CAN signal to visualize |
 | **Transformation** | Value transformation to apply |
-| **Min Value** | Value at the empty end of the bar |
-| **Max Value** | Value at the full end of the bar |
+| **Min Value** | Value at the empty end of the bar (range: −100,000 to +100,000) |
+| **Max Value** | Value at the full end of the bar (range: −100,000 to +100,000) |
 | **Bar Color** | Color asset ID for the filled portion |
 | **Background Color** | Color asset ID for the unfilled portion |
 | **Sections** | Value-range color rules |
@@ -233,6 +242,7 @@ Inherits all Static Label properties, plus:
 | Property | Description |
 |----------|-------------|
 | **Text** | Button label text |
+| **Font Size** | Text size in points |
 | **Action Type** | *CAN Command* – sends a CAN frame; *Page Navigate* – switches to another page |
 | **Target Signal / Page** | Signal to trigger, or page to navigate to |
 
@@ -244,6 +254,23 @@ Inherits all Static Label properties, plus:
 | **Custom Labels** | Optional text labels at tick positions |
 | **Tick Color** | Color asset ID |
 
+### Round Gauge Properties
+
+> ⚠️ This widget is available in pre-release only.
+
+A Round Gauge displays a value as a circular arc, sweeping 270°. It is similar to a Bar Gauge but rendered as a circular indicator.
+
+| Property | Description |
+|----------|-------------|
+| **Signal** | The CAN signal to visualize |
+| **Transformation** | Value transformation to apply |
+| **Min Value** | Value at the start of the arc |
+| **Max Value** | Value at the end of the arc |
+| **Arc Color** | Color asset ID for the filled arc (indicator) |
+| **Background Color** | Color asset ID for the unfilled arc |
+| **Show Labels** | Whether to display min/max value labels at the arc endpoints |
+| **Sections** | Value-range color rules (same as Bar Gauge) |
+
 ### Color Sections
 
 Sections let you change a widget's color dynamically based on the current signal value. For example, a bar gauge can be green below 3000 RPM, yellow between 3000–5000, and red (with flicker) above 5000.
@@ -253,7 +280,8 @@ To add a section:
 1. Select a Signal Label or Bar Gauge widget.
 2. In the Inspector, scroll to **Sections** and click **Add Section**.
 3. Set the **Min Value**, **Max Value**, and **Color** for that range.
-4. Optionally enable **Flicker** and set the **Flicker Interval** (in ms) for an alert effect.
+4. Optionally enable **Flicker** for an alert effect.
+5. If Flicker is enabled, use the **Flicker Interval** slider to set the flash rate (50–1000 ms).
 
 Sections are evaluated after the numeric transformation and before display formatting.
 
@@ -286,15 +314,26 @@ A **Device Instance** links a named CAN device to your project. For example, you
 | `hardwireelectronics_pdm` | Hardwire Electronics PDM |
 | `adash_can_io_extender` | A-Dash CAN I/O Extender |
 
-### Loading a Custom CAN Protocol
+### Loading or Creating a Custom CAN Protocol
 
-If your ECU or device is not in the list, you can load a custom JSON protocol definition:
+> ⚠️ The Custom CAN Definition dialog with DBC import is available in pre-release only.
+
+If your ECU or device is not in the list, you can define a custom CAN protocol using the **Custom CAN** dialog:
 
 1. Click **Edit → Custom CAN** in the menu bar.
-2. Browse to your custom protocol `.json` file.
-3. The protocol's signals will appear in signal pickers alongside the built-in ones.
+2. The **Custom CAN Definition** dialog opens, showing any already-loaded custom protocol.
+3. You can:
+   - **Manually enter signals** by filling in the signal properties directly in the dialog.
+   - **Import from a DBC file** by clicking **Import DBC** and selecting a `.dbc` file. Studio parses the DBC and populates the signal list automatically.
+4. Assign a **Device Name** for the protocol.
+5. Add, edit, or remove signals as needed.
+6. Click **Save**. The definition is saved to `%APPDATA%\A-Dash Studio\userdata\definitions\` and becomes available in signal pickers alongside built-in protocols.
 
-Refer to the existing files in `can-protocols/definitions/` for the expected JSON format.
+**DBC import supports:** message IDs, signal names, start bit, bit length, byte order (Intel/Motorola), signedness, scale factor, offset, and unit.
+
+> **Tip:** User-defined CAN definitions survive Studio updates — they are stored in AppData, not inside the installation directory.
+
+Refer to the existing files in `can-protocols/definitions/` for the expected JSON format if you prefer to author definitions by hand.
 
 ### Binding a Signal to a Widget
 
@@ -305,6 +344,35 @@ Refer to the existing files in `can-protocols/definitions/` for the expected JSO
 5. Click **Select**.
 
 The widget will now display that signal's live value when the dashboard is deployed to the screen or when live simulation is active.
+
+---
+
+## Custom Sensor Definitions
+
+> ⚠️ This feature is available in pre-release only.
+
+A-Dash Studio includes a library of pre-defined sensors (NTC thermistors, linear pressure sensors, and more). If your sensor is not in the library, you can define it yourself using the **Custom Sensor Definition** dialog.
+
+### Adding a Custom Sensor
+
+1. Open the **Transformations** dialog (**Edit → Transformations**).
+2. When creating or editing a transformation that uses a **Lookup Table**, click the **Sensor Library** button.
+3. Click **New Sensor** to open the Custom Sensor Definition dialog.
+4. Enter a **Name**, **Manufacturer**, and optional **Part Number**.
+5. Select the **Sensor Type** (NTC or PTC) and **Value Unit** (°C, °F, bar, psi, etc.).
+6. Choose the **Method** for defining the sensor's characteristic curve:
+
+| Method | Description |
+|--------|-------------|
+| **Table** | Manually enter resistance-vs-value data points |
+| **Beta Equation** | Generate the curve from NTC beta parameters: R₀, T₀ (°C), and β coefficient |
+| **Steinhart-Hart** | Generate the curve from three Steinhart-Hart coefficients A, B, C |
+
+7. Fill in the required parameters for the chosen method. Studio previews the resulting lookup table.
+8. Set the recommended **Pull Resistor** value (Ω) and **Circuit Type** (pull-up or pull-down).
+9. Click **Save**. The sensor is saved to `%APPDATA%\A-Dash Studio\userdata\sensors\` and immediately available in the sensor library.
+
+> **Tip:** User-defined sensors survive Studio updates — they are stored in AppData, not inside the installation directory.
 
 ---
 
@@ -415,12 +483,44 @@ After connecting a screen, you can read and write its configuration directly fro
 3. Edit any setting (brightness, CAN baud rate, orientation, etc.).
 4. Click **Save**. Studio writes each changed value back to the device, which persists the settings in non-volatile storage.
 
+### Rebooting the Device
+
+> ⚠️ This feature is available in pre-release only.
+
+A **Reboot** button is available in the device section of the status bar when a screen is connected. Clicking it sends a reboot command to the device over the serial connection. This is useful after applying configuration changes or for troubleshooting.
+
 For a CAN Extender device, click **Configure CAN Extender** instead. The configurable settings are:
 
 | Setting | Description |
 |---------|-------------|
 | CAN ID | Base CAN ID used for messages |
 | Baud Rate | CAN bus speed (250k / 500k / 1M bps) |
+
+---
+
+## On-Screen Configuration Menu
+
+> ⚠️ This feature is available in pre-release only.
+
+The A-Dash display firmware includes a built-in on-screen menu that you can access directly on the device — no PC connection required.
+
+### Opening the Menu
+
+**Long-press** any empty area of the dashboard screen (hold for ~1 second). The on-screen menu overlays the current dashboard page.
+
+### Menu Options
+
+| Option | Description |
+|--------|-------------|
+| **Back** | Dismiss the menu and return to the dashboard |
+| **CAN Diagnostics** | Open the CAN diagnostics overlay to inspect raw CAN frames and signal activity |
+| **Configuration** | Open the on-device configuration screen to adjust settings such as brightness and CAN baud rate directly on the device |
+
+### Page Navigation
+
+> ⚠️ This feature is available in pre-release only.
+
+A short tap on any empty area of the dashboard navigates to the next page. This allows you to cycle through pages without opening the on-screen menu.
 
 ---
 
