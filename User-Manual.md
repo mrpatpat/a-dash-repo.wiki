@@ -186,6 +186,7 @@ A project can have multiple pages. Each page represents a full-screen layout tha
 | **Signal Label** | Displays a live CAN signal value with optional unit | Yes |
 | **Bar Gauge** | Visual horizontal/vertical bar representing a value | Yes |
 | **Round Gauge** | Circular arc gauge representing a value ⚠️ *pre-release* | Yes |
+| **LED Strip** | A row of LEDs that light up proportionally to a signal value ⚠️ *pre-release* | Yes |
 | **Action Button** | A tappable button that sends a CAN command or navigates to a page | No |
 | **Static Scale** | A ruler/reference scale with tick marks | No |
 
@@ -270,6 +271,32 @@ A Round Gauge displays a value as a circular arc, sweeping 270°. It is similar 
 | **Background Color** | Color asset ID for the unfilled arc |
 | **Show Labels** | Whether to display min/max value labels at the arc endpoints |
 | **Sections** | Value-range color rules (same as Bar Gauge) |
+
+### LED Strip Properties
+
+> ⚠️ This widget is available in pre-release only.
+
+An LED Strip displays a signal value as a row of circular LEDs that light up proportionally from left to right. The number of lit LEDs scales linearly between the configured minimum and maximum values.
+
+| Property | Description |
+|----------|-------------|
+| **Signal** | The CAN signal to visualize |
+| **Transformation** | Value transformation to apply |
+| **Min Value** | Signal value at which no LEDs are lit |
+| **Max Value** | Signal value at which all LEDs are lit |
+| **LED Count** | Total number of LEDs in the strip (1–60) |
+| **Default Color** | Color asset ID used when no section rule matches |
+| **Sections** | Value-range color rules (same as Bar Gauge, max 8 sections) |
+
+Unlit LEDs are always shown in a dark gray color. Lit LEDs use the color determined by the matching section rule, or the **Default Color** if no section matches.
+
+**Example use cases:**
+
+| Use Case | Min | Max | Example Sections |
+|----------|-----|-----|-----------------|
+| Fuel level (%) | 0 | 100 | 0–20 → Red (flicker), 20–100 → Green |
+| Engine load (%) | 0 | 100 | 0–70 → Green, 70–90 → Yellow, 90–100 → Red |
+| Boost pressure (bar) | 0 | 3 | 0–1 → Blue, 1–2 → Green, 2–3 → Red |
 
 ### Color Sections
 
