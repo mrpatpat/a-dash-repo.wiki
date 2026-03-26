@@ -15,12 +15,14 @@ Welcome to A-Dash Studio! This manual covers everything you need to know to desi
 9. [Custom Sensor Definitions](#custom-sensor-definitions)
 10. [Transformations](#transformations)
 11. [Color Management](#color-management)
-12. [Transferring to Your Screen](#transferring-to-your-screen)
-13. [Updating Firmware](#updating-firmware)
-14. [Device Configuration](#device-configuration)
-15. [On-Screen Configuration Menu](#on-screen-configuration-menu)
-16. [Live Simulation (Assetto Corsa)](#live-simulation-assetto-corsa)
-17. [Licensing](#licensing)
+12. [Boot Screen Image](#boot-screen-image)
+13. [Transferring to Your Screen](#transferring-to-your-screen)
+14. [Updating Firmware](#updating-firmware)
+15. [Device Configuration](#device-configuration)
+16. [On-Screen Configuration Menu](#on-screen-configuration-menu)
+17. [Signal Simulation](#signal-simulation)
+18. [Live Simulation (Assetto Corsa)](#live-simulation-assetto-corsa)
+19. [Licensing](#licensing)
 
 ---
 
@@ -174,6 +176,28 @@ A project can have multiple pages. Each page represents a full-screen layout tha
 
 **Deleting a page:** Select the page and click the trash icon. You cannot delete the last remaining page.
 
+### Duplicating a Page
+
+> ⚠️ This feature is available in pre-release only.
+
+To copy an existing page along with all its widgets:
+
+1. In the **Page Manager**, locate the page you want to duplicate.
+2. Click the **copy icon** (📋) button next to the page name.
+3. A new page is created immediately after the original, containing a full deep-copy of all widgets with freshly assigned IDs.
+
+### Reordering Pages
+
+> ⚠️ This feature is available in pre-release only.
+
+The order of pages in the Page Manager determines the navigation order on the device (the firmware cycles through pages in list order).
+
+To reorder pages:
+
+1. In the **Page Manager**, locate the page you want to move.
+2. Use the **▲** (up) and **▼** (down) arrow buttons next to the page name to move it one position at a time.
+3. The ▲ button is hidden on the first page and the ▼ button is hidden on the last page.
+
 ---
 
 ## Adding and Configuring Widgets
@@ -186,6 +210,7 @@ A project can have multiple pages. Each page represents a full-screen layout tha
 | **Signal Label** | Displays a live CAN signal value with optional unit | Yes |
 | **Bar Gauge** | Visual horizontal/vertical bar representing a value | Yes |
 | **Round Gauge** | Circular arc gauge representing a value ⚠️ *pre-release* | Yes |
+| **Indicator** | Scalable icon with optional signal-driven color sections ⚠️ *pre-release* | Yes |
 | **LED Strip** | A row of LEDs that light up proportionally to a signal value ⚠️ *pre-release* | Yes |
 | **Action Button** | A tappable button that sends a CAN command or navigates to a page | No |
 | **Static Scale** | A ruler/reference scale with tick marks | No |
@@ -297,6 +322,43 @@ Unlit LEDs are always shown in a dark gray color. Lit LEDs use the color determi
 | Fuel level (%) | 0 | 100 | 0–20 → Red (flicker), 20–100 → Green |
 | Engine load (%) | 0 | 100 | 0–70 → Green, 70–90 → Yellow, 90–100 → Red |
 | Boost pressure (bar) | 0 | 3 | 0–1 → Blue, 1–2 → Green, 2–3 → Red |
+
+### Indicator Properties
+
+> ⚠️ This widget is available in pre-release only.
+
+An Indicator displays a scalable icon (e.g., a turn-signal arrow, warning light, battery indicator) that can change color based on a signal value. The icon is rendered from a built-in automotive icon font and always remains visible; when flicker is active, the icon alternates between the section color and the default color.
+
+| Property | Description |
+|----------|-------------|
+| **Icon** | The icon to display (selected from the built-in icon library, or *None* for a plain colored square) |
+| **Font Size** | Icon size in pixels (10–148) |
+| **Default Color** | Color asset ID used when no section rule matches |
+| **Background Color** | Color asset ID for the widget background |
+| **Signal** | The CAN signal that drives section color changes |
+| **Transformation** | Value transformation to apply before section evaluation |
+| **Sections** | Value-range color rules (same as Bar Gauge) |
+
+**Available icons** include: chevron/caret arrows (left, right, up, down), warning triangle, alert circle, check, close, ban, car, cog, wrench, bolt, gas pump, thermometer, battery (full/¾/½/¼/empty), power, bell, eye, circle, tachometer, Bluetooth, Wi-Fi, SD card, checkered flag, clock, snowflake, sun, lightbulb, oil can.
+
+**Example — blinking turn signal:**
+- Icon: *Caret Right*
+- Section: value 1–100, color *Orange*, flicker enabled at 500 ms interval
+- When the turn signal CAN value is 1–100, the arrow flickers orange; otherwise it shows the default color.
+
+### Widget Keyboard Shortcuts
+
+> ⚠️ This feature is available in pre-release only.
+
+When a widget is selected on the **Preview Canvas**, the following keyboard shortcuts are available:
+
+| Shortcut | Action |
+|----------|--------|
+| **Ctrl+C** | Copy the selected widget to the clipboard |
+| **Ctrl+V** | Paste the copied widget onto the current page (offset by 10 px) |
+| **Delete** | Delete the selected widget |
+
+> **Note:** Keyboard shortcuts are disabled when a text input field (e.g. the widget label or numeric field in the Inspector) has keyboard focus, so typing in the Inspector works normally.
 
 ### Color Sections
 
@@ -461,6 +523,24 @@ Select a color and click the trash icon. Colors that are in use by widgets canno
 
 ---
 
+## Boot Screen Image
+
+> ⚠️ This feature is available in pre-release only.
+
+A-Dash Studio lets you set a custom image that is displayed on the device screen while the dashboard is loading (the "boot screen" or "splash screen"). By default, an A-Dash logo is shown.
+
+### Setting a Custom Boot Screen
+
+1. Click the **Boot Image** button in the **menu bar**.
+2. A file picker opens — select a PNG, JPG, or BMP image.
+3. Studio scales the image to fit within 1024×600 pixels (aspect-ratio preserved, never upscaled) and converts it to the device's RGB565 format.
+4. The image is stored inside the `.dui` project file.
+5. When you **Transfer to Screen**, the boot image is sent to the device together with the dashboard layout.
+
+> **Tip:** For the sharpest result, provide a source image at 1024×600 pixels. Images smaller than this are not upscaled.
+
+---
+
 ## Transferring to Your Screen
 
 Once your dashboard is ready and a compatible screen is connected:
@@ -548,6 +628,42 @@ The A-Dash display firmware includes a built-in on-screen menu that you can acce
 > ⚠️ This feature is available in pre-release only.
 
 A short tap on any empty area of the dashboard navigates to the next page. This allows you to cycle through pages without opening the on-screen menu.
+
+---
+
+## Signal Simulation
+
+> ⚠️ This feature is available in pre-release only.
+
+Signal Simulation lets you test your dashboard layout directly in A-Dash Studio, without a real car or a physical CAN bus. It drives all signals bound in the current project through a sweeping animation so you can check colors, sections, gauges, and indicators live in the **Preview Canvas** — and optionally on a connected screen.
+
+### Opening the Signal Simulation Dialog
+
+1. In the **status bar**, click the **Sim Off** button.
+2. The **Signal Simulation** dialog opens, listing every signal that is bound to a widget in the current project.
+3. Each row shows:
+   - **Signal name** and device instance
+   - **Min / Max** fields (pre-filled from the widget's configured range)
+   - An **Active** checkbox to include or exclude that signal from the sweep
+
+### Configuring the Simulation
+
+| Control | Description |
+|---------|-------------|
+| **Sweep Speed (ms)** | Time in milliseconds to complete one full sweep from min to max and back (triangle wave) |
+| **Message Rate (Hz)** | How many CAN messages are sent per second (1–100 Hz) |
+| **Active checkbox** | Enable/disable individual signals in the sweep |
+| **Min / Max fields** | Override the sweep range for a specific signal |
+
+### Starting and Stopping
+
+- Click **Play** to start the simulation. The **Sim Off** button in the status bar changes to **Sim On** (green indicator).
+- Click **Stop** (or the **Play** button again) to freeze the simulation.
+- Closing the dialog **does not stop** the simulation — it continues running in the background. Reopen the dialog to view or change its state.
+
+### Testing on a Connected Screen
+
+If a device is connected, simulated CAN frames are transmitted to the screen via the serial connection, so you can verify the full dashboard experience on the actual hardware.
 
 ---
 
