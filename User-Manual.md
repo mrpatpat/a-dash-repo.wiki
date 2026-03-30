@@ -55,13 +55,9 @@ A-Dash Studio supports the following display devices:
 |--------|---------|---------|--------|
 | **Waveshare ESP32-S3 5"** (`A-DASH-5B`) | 5-inch, 800×480 | ESP32-S3 | ✅ Released |
 | **Waveshare ESP32-S3 7"** (`A-DASH-7C`) | 7-inch, 1024×600 | ESP32-S3 | ✅ Released |
-| **Waveshare ESP32-P4 10.1"** (`A-DASH-P4`) | 10.1-inch MIPI DSI, 1280×800 | ESP32-P4 | ⚠️ Pre-release only |
+| **Waveshare ESP32-P4 10.1"** (`A-DASH-P4`) | 10.1-inch MIPI DSI, 1280×800 | ESP32-P4 | ✅ Released |
 
-> ⚠️ **Pre-release notice:** The **Waveshare ESP32-P4 10.1"** display device is available in pre-release builds only. Features and firmware for this device may change before a stable release.
-
-### Waveshare ESP32-P4 10.1" (Pre-release)
-
-> ⚠️ This feature is available in pre-release only.
+### Waveshare ESP32-P4 10.1"
 
 The Waveshare ESP32-P4 is a high-performance display board based on the ESP32-P4 chipset. It is identified as **Screen (P4)** in A-Dash Studio.
 
@@ -72,7 +68,7 @@ Hardware features:
 - SD card support (via parallel SPI)
 - CAN bus interface
 
-All standard A-Dash Studio workflows (dashboard transfer, firmware flash, OTA update, device configuration) are supported for the ESP32-P4 device when connected over USB in a pre-release build of Studio.
+All standard A-Dash Studio workflows (dashboard transfer, firmware flash, OTA update, device configuration) are supported for the ESP32-P4 device when connected over USB.
 
 ---
 
@@ -584,7 +580,7 @@ For a complete firmware re-flash (e.g., after a corrupted firmware or partition 
 2. Select your device model:
    - **Screen (5")** – Waveshare ESP32-S3 5-inch display
    - **Screen (7")** – Waveshare ESP32-S3 7-inch display
-   - **Screen (P4)** ⚠️ *Pre-release only* – Waveshare ESP32-P4 10.1-inch display
+   - **Screen (P4)** – Waveshare ESP32-P4 10.1-inch display
 3. Studio downloads the latest firmware from GitHub if needed.
 4. The flashing sequence runs automatically and the device reboots when done.
 
@@ -598,8 +594,19 @@ After connecting a screen, you can read and write its configuration directly fro
 
 1. Click **Configure Screen** in the device section of the menu bar (visible when a screen is connected).
 2. The dialog loads all configuration keys from the device.
-3. Edit any setting (brightness, CAN baud rate, orientation, etc.).
+3. Edit any setting (brightness, CAN baud rate, orientation, OBD timing, etc.).
 4. Click **Save**. Studio writes each changed value back to the device, which persists the settings in non-volatile storage.
+
+Notable configurable settings for display devices include:
+
+| Setting | Description |
+|---------|-------------|
+| CAN Baud Rate | CAN bus speed (e.g., 500k bps) |
+| OBD P2 Timeout (`can_p2`) | Maximum wait time (ms) for an initial OBD/UDS response. Valid values: 10, 25, 50 (default), 75, 100, 150, 200, 250, 500 ms |
+| OBD P2* Timeout (`can_p2star`) | Maximum wait time (ms) after a 0x78 pending response. Valid values: 1000, 2000, 3000, 5000 (default), 7000, 10000 ms |
+| Request Gap (`can_gap`) | Minimum gap (ms) between successive OBD/UDS requests |
+
+> **Tip:** If your ECU responds slowly to OBD-II/UDS requests and signals appear unreliable, try increasing the P2 and P2* timeouts to match your ECU's response characteristics.
 
 ### Rebooting the Device
 
