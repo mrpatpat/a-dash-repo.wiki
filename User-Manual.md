@@ -260,6 +260,8 @@ To reorder pages:
 | **Horizontal Align** | Left, Center, or Right |
 | **Vertical Align** | Top, Center, or Bottom |
 
+> ⚠️ **Pre-release:** Dashboard text is now rendered using the **JetBrains Mono** monospaced font (replacing the previous Montserrat font). The monospaced font keeps number characters the same width, which eliminates the horizontal jitter that occurs when a rapidly-changing value is displayed. This change applies to all text-based widgets (Static Label, Signal Label) in the preview and on the physical display.
+
 ### Signal Label Properties
 
 Inherits all Static Label properties, plus:
@@ -360,6 +362,21 @@ An Indicator displays a scalable icon (e.g., a turn-signal arrow, warning light,
 - Icon: *Caret Right*
 - Section: value 1–100, color *Orange*, flicker enabled at 500 ms interval
 - When the turn signal CAN value is 1–100, the arrow flickers orange; otherwise it shows the default color.
+
+#### Indicator Click Actions
+
+> ⚠️ This feature is available in pre-release only.
+
+Indicators can optionally trigger an action when tapped on the screen. An **ACTION** section in the Inspector provides the following controls:
+
+| Property | Description |
+|----------|-------------|
+| **Action Type** | *None* – tapping navigates to the next page (default behavior); *CAN Action* – sends a CAN command; *Screen Action* – performs a built-in navigation action |
+| **Device** | *(CAN Action only)* The device instance from which to choose an action |
+| **Action** | *(CAN Action / Screen Action)* The specific action to trigger |
+| **Target Page** | *(Screen Action → Go to Page only)* The page to navigate to when tapped |
+
+When **Action Type** is set to *None*, the indicator retains its default behavior of cycling to the next dashboard page when tapped. Once any other action type is configured, that custom action is executed instead and the default page navigation is suppressed.
 
 ### Widget Keyboard Shortcuts
 
@@ -679,6 +696,12 @@ Signal Simulation lets you test your dashboard layout directly in A-Dash Studio,
 ### Testing on a Connected Screen
 
 If a device is connected, simulated CAN frames are transmitted to the screen via the serial connection, so you can verify the full dashboard experience on the actual hardware.
+
+### OBD2 Device Simulation
+
+> ⚠️ This fix is available in pre-release only.
+
+Signal Simulation now correctly supports **OBD2 devices** (e.g. `generic_obd2`). Previously, signals from OBD2 device instances were not transmitted during simulation. Signals from any OBD2 device instance bound in your project now participate in the sweep animation and are sent to a connected screen just like standard CAN signals.
 
 ---
 
