@@ -5,24 +5,25 @@ Welcome to A-Dash Studio! This manual covers everything you need to know to desi
 ## Table of Contents
 
 1. [Overview](#overview)
-2. [Installation](#installation)
-3. [Connecting Your Device](#connecting-your-device)
-4. [The Editor Interface](#the-editor-interface)
-5. [Creating a Project](#creating-a-project)
-6. [Working with Pages](#working-with-pages)
-7. [Adding and Configuring Widgets](#adding-and-configuring-widgets)
-8. [Device Instances and CAN Signals](#device-instances-and-can-signals)
-9. [Custom Sensor Definitions](#custom-sensor-definitions)
-10. [Transformations](#transformations)
-11. [Color Management](#color-management)
-12. [Boot Screen Image](#boot-screen-image)
-13. [Transferring to Your Screen](#transferring-to-your-screen)
-14. [Updating Firmware](#updating-firmware)
-15. [Device Configuration](#device-configuration)
-16. [On-Screen Configuration Menu](#on-screen-configuration-menu)
-17. [Signal Simulation](#signal-simulation)
-18. [Live Simulation (Assetto Corsa)](#live-simulation-assetto-corsa)
-19. [Licensing](#licensing)
+2. [Supported Hardware](#supported-hardware)
+3. [Installation](#installation)
+4. [Connecting Your Device](#connecting-your-device)
+5. [The Editor Interface](#the-editor-interface)
+6. [Creating a Project](#creating-a-project)
+7. [Working with Pages](#working-with-pages)
+8. [Adding and Configuring Widgets](#adding-and-configuring-widgets)
+9. [Device Instances and CAN Signals](#device-instances-and-can-signals)
+10. [Custom Sensor Definitions](#custom-sensor-definitions)
+11. [Transformations](#transformations)
+12. [Color Management](#color-management)
+13. [Boot Screen Image](#boot-screen-image)
+14. [Transferring to Your Screen](#transferring-to-your-screen)
+15. [Updating Firmware](#updating-firmware)
+16. [Device Configuration](#device-configuration)
+17. [On-Screen Configuration Menu](#on-screen-configuration-menu)
+18. [Signal Simulation](#signal-simulation)
+19. [Live Simulation (Assetto Corsa)](#live-simulation-assetto-corsa)
+20. [Licensing](#licensing)
 
 ---
 
@@ -40,9 +41,38 @@ Key capabilities:
 - Various widgets for displaying values, gauges, buttons, and reference scales
 - Value transformations: linear, lookup table, and discrete mapping
 - Dynamic section coloring with optional flicker effects
-- One-click deployment to connected A-Dash screens (5" and 7")
+- One-click deployment to connected A-Dash screens (5", 7", and 10.1" ESP32-P4)
 - Firmware flashing and OTA (Over-the-Air) update support
 - Live telemetry injection from Assetto Corsa for testing dashboards on your desktop
+
+---
+
+## Supported Hardware
+
+A-Dash Studio supports the following display devices:
+
+| Device | Display | Chipset | Status |
+|--------|---------|---------|--------|
+| **Waveshare ESP32-S3 5"** (`A-DASH-5B`) | 5-inch, 800×480 | ESP32-S3 | ✅ Released |
+| **Waveshare ESP32-S3 7"** (`A-DASH-7C`) | 7-inch, 1024×600 | ESP32-S3 | ✅ Released |
+| **Waveshare ESP32-P4 10.1"** (`A-DASH-P4`) | 10.1-inch MIPI DSI, 1280×800 | ESP32-P4 | ⚠️ Pre-release only |
+
+> ⚠️ **Pre-release notice:** The **Waveshare ESP32-P4 10.1"** display device is available in pre-release builds only. Features and firmware for this device may change before a stable release.
+
+### Waveshare ESP32-P4 10.1" (Pre-release)
+
+> ⚠️ This feature is available in pre-release only.
+
+The Waveshare ESP32-P4 is a high-performance display board based on the ESP32-P4 chipset. It is identified as **Screen (P4)** in A-Dash Studio.
+
+Hardware features:
+
+- 10.1-inch MIPI DSI display (1280×800 resolution)
+- GT911 capacitive touchscreen
+- SD card support (via parallel SPI)
+- CAN bus interface
+
+All standard A-Dash Studio workflows (dashboard transfer, firmware flash, OTA update, device configuration) are supported for the ESP32-P4 device when connected over USB in a pre-release build of Studio.
 
 ---
 
@@ -63,7 +93,7 @@ C:\Program Files\A-Dash Studio\firmware\
 1. Connect your A-Dash display to your PC using a USB cable (data-capable, not charge-only).
 2. Launch A-Dash Studio.
 3. In the **status bar** at the bottom of the window, use the **COM port dropdown** to select the device's serial port, then click **Connect**.
-4. The device indicator changes to show the detected device type (e.g., *A-Dash Screen (5")* or *A-Dash Screen (7")*).
+4. The device indicator changes to show the detected device type (e.g., *Screen (5")*, *Screen (7")*, or *Screen (P4)*).
 
 > **Tip:** If the device is not detected, see the [Device Connection Troubleshooting](Device-Connection-Troubleshooting) guide.
 
@@ -551,7 +581,10 @@ OTA (Over-the-Air) updates transfer the firmware binary directly over the USB se
 For a complete firmware re-flash (e.g., after a corrupted firmware or partition layout change):
 
 1. Click **Flash FW** in the device section of the menu bar.
-2. Select your device model (5" or 7").
+2. Select your device model:
+   - **Screen (5")** – Waveshare ESP32-S3 5-inch display
+   - **Screen (7")** – Waveshare ESP32-S3 7-inch display
+   - **Screen (P4)** ⚠️ *Pre-release only* – Waveshare ESP32-P4 10.1-inch display
 3. Studio downloads the latest firmware from GitHub if needed.
 4. The flashing sequence runs automatically and the device reboots when done.
 
