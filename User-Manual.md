@@ -24,6 +24,7 @@ Welcome to A-Dash Studio! This manual covers everything you need to know to desi
 18. [Signal Simulation](#signal-simulation)
 19. [Live Simulation (Assetto Corsa)](#live-simulation-assetto-corsa)
 20. [Licensing](#licensing)
+21. [Experimental Features](#experimental-features)
 
 ---
 
@@ -54,8 +55,10 @@ A-Dash Studio supports the following display devices:
 | Device | Display | Chipset | Status |
 |--------|---------|---------|--------|
 | **Waveshare ESP32-S3 5"** (`A-DASH-5B`) | 5-inch, 800×480 | ESP32-S3 | ✅ Released |
-| **Waveshare ESP32-S3 7"** (`A-DASH-7C`) | 7-inch, 1024×600 | ESP32-S3 | ✅ Released |
-| **Waveshare ESP32-P4 10.1"** (`A-DASH-P4`) | 10.1-inch MIPI DSI, 1280×800 | ESP32-P4 | ✅ Released |
+| **Waveshare ESP32-S3 7"** (`A-DASH-7C`) | 7-inch, 1024×600 | ESP32-S3 | ⚠️ Experimental |
+| **Waveshare ESP32-P4 10.1"** (`A-DASH-P4`) | 10.1-inch MIPI DSI, 1280×800 | ESP32-P4 | ⚠️ Experimental |
+
+> **Note:** Devices marked as *Experimental* require enabling experimental features in A-Dash Studio before their controls become visible. See [Experimental Features](#experimental-features).
 
 ### Waveshare ESP32-P4 10.1"
 
@@ -140,7 +143,7 @@ The top toolbar provides the following actions:
 | Edit | Transformations | Manage value transformation rules |
 | Edit | Custom CAN | Load a custom CAN protocol definition |
 | Help | About | Version information |
-| Help | Updates | Check for updates and toggle the prerelease update channel |
+| Help | Updates | Check for updates and toggle experimental features (enables 7" display, P4 display, and Round Gauge support) |
 | Help | License | Enter or view license key |
 | Help | Support | Open support resources (manual, bug reports, feature requests) |
 
@@ -227,7 +230,7 @@ To reorder pages:
 | **Static Label** | Displays a fixed text string | No |
 | **Signal Label** | Displays a live CAN signal value with optional unit | Yes |
 | **Bar Gauge** | Visual horizontal/vertical bar representing a value | Yes |
-| **Round Gauge** | Circular arc gauge representing a value | Yes |
+| **Round Gauge** | Circular arc gauge representing a value *(requires experimental features)* | Yes |
 | **Indicator** | Scalable icon with optional signal-driven color sections | Yes |
 | **LED Strip** | A row of LEDs that light up proportionally to a signal value | Yes |
 | **Action Button** | A tappable button that sends a CAN command or navigates to a page | No |
@@ -579,10 +582,12 @@ For a complete firmware re-flash (e.g., after a corrupted firmware or partition 
 1. Click **Flash FW** in the device section of the menu bar.
 2. Select your device model:
    - **Screen (5")** – Waveshare ESP32-S3 5-inch display
-   - **Screen (7")** – Waveshare ESP32-S3 7-inch display
-   - **Screen (P4)** – Waveshare ESP32-P4 10.1-inch display
+   - **Screen (7")** – Waveshare ESP32-S3 7-inch display *(requires experimental features enabled)*
+   - **Screen (P4)** – Waveshare ESP32-P4 10.1-inch display *(requires experimental features enabled)*
 3. Studio downloads the latest firmware from GitHub if needed.
 4. The flashing sequence runs automatically and the device reboots when done.
+
+> **Note:** The **Screen (7")** and **Screen (P4)** options are only visible when experimental features are enabled. See [Experimental Features](#experimental-features).
 
 For manual flashing using external tools, see [Manual Firmware Flashing](Manual-Firmware-Flashing).
 
@@ -700,4 +705,27 @@ Some features — including transferring dashboards to devices — require an ac
 4. Once active, the **Transfer to Screen** button becomes available.
 
 The license state is persisted locally. You do not need to re-enter the key each time you launch Studio.
+
+---
+
+## Experimental Features
+
+Some features in A-Dash Studio are marked as *experimental*. These features are functional but may change, break, or disappear in future releases. No warranty is provided and bug support is limited.
+
+**Features currently behind the experimental flag:**
+
+- **Waveshare ESP32-S3 7"** (`A-DASH-7C`) device support — Transfer to Screen, OTA Update, and Flash Firmware options
+- **Waveshare ESP32-P4 10.1"** (`A-DASH-P4`) device support — Transfer to Screen, OTA Update, and Flash Firmware options
+- **Round Gauge** widget in the Widget Toolbox
+
+### Enabling Experimental Features
+
+1. Click **Help → Updates** in the menu bar.
+2. In the **Updates & Features** dialog, check **Enable experimental features**.
+3. Click **Save**.
+4. Restart A-Dash Studio for the change to take effect.
+
+Once enabled, the experimental device options and widgets become visible in the UI. The **Updates** button in the menu bar shows an amber indicator while experimental features are active.
+
+> **Warning:** Experimental features may change without notice. Use them at your own risk.
 
