@@ -127,7 +127,7 @@ If the device disconnects, Studio automatically retries the last known COM port 
 | Area | Description |
 |------|-------------|
 | **Menu Bar** | File, Edit, and Help actions |
-| **Preview Canvas** | Live preview at device resolution. Click to select, drag to reposition. Mirrored to a connected screen in real time. |
+| **Preview Canvas** | Live preview at device resolution. Click to select, drag to reposition. Supports mouse wheel scrolling for oversized content ⚠️ *(pre-release)*. Mirrored to a connected screen in real time. |
 | **Widget Toolbox** | Drag widgets from here onto the canvas to add them |
 | **Page Manager** | Lists all pages. Use **+** to add, trash to delete, arrows to reorder, copy icon to duplicate. |
 | **Color Manager** | Named color assets used by widgets |
@@ -284,7 +284,7 @@ Available icons include: arrows, warning triangle, alert circle, check, ban, car
 
 **Example — blinking turn signal:** Icon: *Caret Right*, Section: 1–100 → Orange with 500 ms flicker. The icon flickers orange when the signal is active, otherwise shows the default color.
 
-#### Indicator Tap Actions
+#### Indicator Tap Actions ⚠️ *(pre-release)*
 
 By default, tapping an indicator cycles to the next page. Optionally configure a custom action in the **ACTION** section of the Inspector:
 
