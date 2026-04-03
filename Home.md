@@ -191,6 +191,7 @@ Page order in the Page Manager determines navigation order on the device.
 | **LED Strip** | Row of LEDs, fills proportionally | Yes |
 | **Action Button** | Sends a CAN command or navigates to a page | No |
 | **Static Scale** | Tick-mark reference scale | No |
+| **Group** | Container that holds and organises other widgets | No |
 
 Drag a widget from the **Widget Toolbox** onto the **Preview Canvas** to add it. Select it to edit its properties in the **Inspector**.
 
@@ -311,6 +312,48 @@ By default, tapping an indicator cycles to the next page. Optionally configure a
 | **Tick Count** | Number of tick marks |
 | **Custom Labels** | Optional text at tick positions |
 | **Tick Color** | Color asset |
+
+### Group
+
+A **Group** is a container widget that holds other widgets. Widgets dropped onto a group are repositioned relative to it and move with it when the group is dragged.
+
+**Adding children:** Drag any non-Group widget from the Widget Toolbox or from the canvas and drop it onto an existing Group. The group highlights with a blue border while a compatible widget is dragged over it.
+
+**Selecting children:** Click inside a group to select the child widget at that position. The Inspector updates to show the child's properties and a **GROUP** section shows the parent group's header for context.
+
+**Repositioning children:** Drag a selected child within the group to reposition it. Children are always positioned relative to the group's top-left corner.
+
+**Removing a child:** Select a child widget inside a group and click **Ungroup Widget** in the Inspector to release it back to the page canvas at the same absolute position.
+
+> **Note:** Nested groups are not supported. Group children cannot be multi-selected.
+
+#### Group Properties
+
+| Property | Description |
+|----------|-------------|
+| **X / Y** | Position of the group on the canvas |
+| **Width / Height** | Size of the group container (10–1920 × 10–1080 px) |
+
+#### Group Layout
+
+The **LAYOUT** section in the Inspector controls how children are arranged inside the group.
+
+| Setting | Description |
+|---------|-------------|
+| **Arrange Children** | *Absolute* — children placed manually at stored X/Y coordinates. *Row* — children laid out horizontally. *Column* — children laid out vertically. |
+| **Justify (main axis)** | *(Row/Column only)* Alignment along the primary axis: Start, End, Center, Space Evenly, Space Around, Space Between |
+| **Align (cross axis)** | *(Row/Column only)* Alignment along the secondary axis: Start, End, Center |
+| **Gap** | *(Row/Column only)* Spacing between children in pixels (0–200) |
+| **Padding** | *(Row/Column only)* Inset from the group border applied to all children (0–200 px) |
+
+#### Group Appearance
+
+| Property | Description |
+|----------|-------------|
+| **Background Color** | Fill color of the group container (uses a named color asset) |
+| **Border Color** | Color of the group border (uses a named color asset) |
+| **Border Width** | Border thickness in pixels (0 = no border, max 20) |
+| **Border Radius** | Corner rounding in pixels (0–100) |
 
 ### Keyboard Shortcuts
 
