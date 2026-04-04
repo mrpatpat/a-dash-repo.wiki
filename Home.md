@@ -407,6 +407,10 @@ A **Device Instance** links a CAN device to your project. You can have multiple 
 
 The definition is saved to `%APPDATA%\A-Dash Studio\userdata\definitions\` and survives Studio updates. DBC import supports: message IDs, signal names, start bit, bit length, byte order, signedness, scale, offset, and unit.
 
+#### Big-Endian (Motorola) Signal Support
+
+DBC files that use **Motorola (big-endian) byte order** are fully supported. Studio correctly converts the CANdb++ bit position notation (bit 7 = MSB within a byte) to the internal format used by the firmware. If you previously observed incorrect decoded values for big-endian signals from a DBC import, re-import the file in v0.29.1.0 to apply the corrected conversion.
+
 ### Binding a Signal to a Widget
 
 1. Select a signal-capable widget on the canvas.
