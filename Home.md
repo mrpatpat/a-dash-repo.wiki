@@ -102,6 +102,8 @@ If the device disconnects, Studio automatically retries the last known COM port 
 **Device detected but Studio can't communicate:**
 - The firmware may be too old. Update it via [Manual Firmware Flashing](#manual-firmware-flashing).
 
+**Firmware version mismatch warning:** If the connected display firmware version does not match the Studio version, a warning dialog appears. Click **Update Display** to start an OTA firmware update immediately, or **Dismiss** to continue. Some features may not work correctly until the firmware is updated.
+
 **General reset:** Unplug the USB cable, wait 5 seconds, and reconnect.
 
 ---
@@ -175,6 +177,8 @@ Each page is a full-screen layout. Users navigate between pages on the device.
 
 Page order in the Page Manager determines navigation order on the device.
 
+> **Tip:** New pages automatically inherit the background color of the currently active page, so you don't need to re-apply your color scheme after adding a page.
+
 ---
 
 ## Adding and Configuring Widgets
@@ -202,6 +206,17 @@ Drag a widget from the **Widget Toolbox** onto the **Preview Canvas** to add it.
 | **X / Y** | Position in pixels |
 | **Width / Height** | Size in pixels |
 | **Z-Order** | Render depth (higher = in front) |
+
+### Locking Widgets
+
+To prevent a widget from being accidentally moved or resized on the canvas, use the **Lock** feature:
+
+1. Select the widget.
+2. In the **LOCK** section of the Inspector, click **Lock Position & Size**.
+
+When locked, the button turns orange and the widget's selection outline changes from blue to orange. The widget cannot be dragged or resized with the mouse, but its position and size can still be changed through the **POSITION** and **SIZE** input fields in the Inspector.
+
+Click the button again to unlock the widget.
 
 ### Static Label
 
@@ -396,6 +411,8 @@ A **Device Instance** links a CAN device to your project. You can have multiple 
 | `pc_simulators` | Assetto Corsa / rFactor telemetry |
 | `bmw_e46` | BMW E46 |
 | `bmw_e8x_e9x_k-can1` | BMW E90/E91/E92/E93 K-CAN1 |
+| `vw_mqb` | Volkswagen Group MQB platform (Golf 7+, Passat B8, Tiguan, etc.) |
+| `vw_pq` | Volkswagen Group PQ platform (Golf 5/6, Passat B6/B7, etc.) |
 | `hardwireelectronics_pdm` | Hardwire Electronics PDM |
 | `adash_can_io_extender` | A-Dash CAN I/O Extender |
 
@@ -416,6 +433,8 @@ DBC files that use **Motorola (big-endian) byte order** are fully supported. Stu
 1. Select a signal-capable widget on the canvas.
 2. In the Inspector, click the **Signal** picker.
 3. Choose a **Device Instance**, then a **Signal**, and click **Select**.
+
+A descriptive info line appears below the signal dropdown showing the signal's bit width, signedness, unit, scale, and polling interval (e.g. `8-bit unsigned | km/h | x0.5 | polled 100ms`). Use the **Filter signals** field to search by name.
 
 ---
 
@@ -517,6 +536,12 @@ Use this to recover from corrupted firmware or a partition layout change.
 2. Studio downloads the latest firmware if needed and flashes automatically.
 
 > The 7" and P4 options require experimental features enabled. See [Experimental Features](#experimental-features).
+
+### Checking for Updates and Browsing Versions
+
+Open **Help → Updates** to check for new Studio releases. The dialog shows your current version, the latest available version, and a **Download & Install** button.
+
+To install an older version (e.g. to downgrade after a regression), click **Browse older versions…**. A dropdown lists all published releases. Select the desired version and click **Download & Install** — Studio opens the release page in your browser so you can download and run the installer.
 
 ### Manual Firmware Flashing
 
