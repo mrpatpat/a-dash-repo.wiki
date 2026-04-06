@@ -23,8 +23,9 @@ A-Dash Studio is a Windows desktop application for designing and deploying custo
 17. [On-Screen Menu](#on-screen-menu)
 18. [Signal Simulation](#signal-simulation)
 19. [Live Simulation (Assetto Corsa)](#live-simulation-assetto-corsa)
-20. [Licensing](#licensing)
-21. [Experimental Features](#experimental-features)
+20. [CAN Logs ⚠️ Pre-release](#can-logs)
+21. [Licensing](#licensing)
+22. [Experimental Features](#experimental-features)
 
 ---
 
@@ -114,13 +115,15 @@ If the device disconnects, Studio automatically retries the last known COM port 
 ┌─────────────────────────────────────────────────────────────┐
 │                        Menu Bar                             │
 ├──────────────┬──────────────────────────────┬───────────────┤
-│  Page        │                              │               │
-│  Manager     │        Preview Canvas        │   Inspector   │
-│  (left top)  │        (center top)          │   Panel       │
-│              │                              │   (right)     │
-│  Color       ├──────────────────────────────┤               │
-│  Manager     │      Widget Toolbox          │               │
-│  (left btm)  │      (center bottom)         │               │
+│  Left        │                              │               │
+│  Sidebar     │        Preview Canvas        │   Inspector   │
+│  Accordion   │        (center top)          │   Panel       │
+│  (left)      │                              │   (right)     │
+│  • Pages     ├──────────────────────────────┤               │
+│  • Colors    │      Widget Toolbox          │               │
+│  • CAN Dev.  │      (center bottom)         │               │
+│  • Transf.   │                              │               │
+│  • Images    │                              │               │
 ├─────────────────────────────────────────────────────────────┤
 │                       Status Bar                            │
 └─────────────────────────────────────────────────────────────┘
@@ -131,10 +134,21 @@ If the device disconnects, Studio automatically retries the last known COM port 
 | **Menu Bar** | File, Edit, and Help actions |
 | **Preview Canvas** | Live preview at device resolution. Click to select, drag to reposition. Supports mouse wheel scrolling for oversized content. Mirrored to a connected screen in real time. |
 | **Widget Toolbox** | Drag widgets from here onto the canvas to add them |
-| **Page Manager** | Lists all pages. Use **+** to add, trash to delete, arrows to reorder, copy icon to duplicate. |
-| **Color Manager** | Named color assets used by widgets |
+| **Left Sidebar Accordion** | Collapsible sections on the left: **Pages**, **Colors**, **CAN Devices**, **Transformations**, and **Images**. Click a section header to expand it; the previously expanded section collapses automatically. |
 | **Inspector** | Properties of the selected widget. Changes apply immediately. |
 | **Status Bar** | COM port selector, device indicator, Logs, Configure, and Transfer to Screen buttons |
+
+### Left Sidebar Accordion
+
+The left sidebar uses an accordion layout with five sections. Click a section header to expand it:
+
+| Section | Description |
+|---------|-------------|
+| **Pages** | Lists all pages. Use **+** to add, trash to delete, arrows to reorder, copy icon to duplicate. |
+| **Colors** | Named color assets used by widgets. Add, edit, duplicate, or delete colors. |
+| **CAN Devices** | Manage CAN device instances linked to the project. |
+| **Transformations** | Manage value transformation rules. |
+| **Images** | Manage images used in the project (e.g. boot screen). |
 
 ### Menu Bar Reference
 
@@ -143,8 +157,6 @@ If the device disconnects, Studio automatically retries the last known COM port 
 | File | New | Create a blank project |
 | File | Open | Open a `.dui` project file |
 | File | Save / Save As | Save the project |
-| Edit | Device Instances | Manage CAN device bindings |
-| Edit | Transformations | Manage value transformation rules |
 | Edit | Custom CAN | Load a custom CAN protocol |
 | Help | About | Version information |
 | Help | Updates | Check for updates; enable experimental features |
@@ -495,9 +507,20 @@ Click **Edit → Transformations → Add**, give it a name, configure both stage
 
 Colors are named assets referenced by widgets. Changing a color updates all widgets that use it.
 
-- **Add:** Click **Add Color** in the Color Manager, enter a name and pick a color, click **Save**.
+- **Add:** Click **Add Color** in the **Colors** section of the sidebar, enter a name and pick a color, click **Save**.
 - **Edit:** Click a color swatch, change the name or value, save.
+- **Duplicate:** Click the copy icon next to a color swatch to create a copy with a unique name. Duplicate names are not allowed — Studio appends a suffix automatically.
 - **Delete:** Select and click the trash icon. Colors in use cannot be deleted.
+
+### Color Edit Dialog
+
+When adding or editing a color, the color edit dialog provides:
+
+| Control | Description |
+|---------|-------------|
+| **Color picker** | Choose the hue and saturation visually |
+| **Brightness slider** | Adjust the brightness (lightness) of the selected color independently |
+| **Name field** | Unique name for the color asset |
 
 ---
 
@@ -622,6 +645,8 @@ Long-press any empty area of the dashboard (~1 second) to open the on-screen men
 | **CAN Diagnostics** | Inspect raw CAN frames and signal activity |
 | **Configuration** | Adjust brightness, CAN baud rate, and other settings on-device |
 
+The device menu screen also displays the current **firmware version** so you can quickly confirm the version installed on the device.
+
 A short tap on an empty area navigates to the next page.
 
 ---
@@ -654,6 +679,35 @@ Inject live telemetry from Assetto Corsa into a connected screen for real-world 
 3. Telemetry (RPM, throttle, brake, gear, lap times, etc.) is injected via the `pc_simulators` protocol.
 
 Add a Device Instance using the `pc_simulators` definition to bind simulator signals to widgets.
+
+---
+
+## CAN Logs
+
+> ⚠️ **This feature is available in pre-release only (0.30.0.66+).**
+
+The **CAN Log** button in the status bar opens the CAN logging dialog. It is enabled only when a device is connected.
+
+### Starting and Stopping Logging
+
+Click **Start** to begin capturing raw CAN frames from the connected device. Click **Stop** to end the session. The captured frames are kept in memory for the current session.
+
+### Views
+
+The CAN Log dialog has two tabs:
+
+| Tab | Description |
+|-----|-------------|
+| **Table** | Shows each unique CAN message ID as a row. Columns display the message ID, data bytes, and timestamp. The table updates live as new frames arrive. |
+| **Graph** | Plot signal values over time. Select one or more signals using the checkboxes to add them to the chart. The Y-axis auto-scales to fit the selected signal range. |
+
+### Recording to File
+
+Click **Record** to save incoming CAN frames to a log file on disk. A standard file-save dialog lets you choose the location and file name. Recording starts immediately and appends to the file until you click **Stop Recording**.
+
+### Opening a Saved Log File
+
+Click **Open File** to load a previously recorded CAN log. The file is displayed in the **Table** view for review without a live device connection.
 
 ---
 
