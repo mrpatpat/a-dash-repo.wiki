@@ -272,9 +272,12 @@ A row of LEDs that fill left-to-right proportionally between min and max.
 | **Min / Max Value** | Value range |
 | **LED Count** | Number of LEDs (1–60) |
 | **Default Color** | Color when no section matches |
+| **Background Color** | Color of unlit (inactive) LEDs ⚠️ Pre-release only |
 | **Sections** | Value-range color rules (max 8) |
 
-Unlit LEDs are dark gray. Example configurations:
+> ⚠️ **Pre-release feature (0.30.0.65):** The **Background Color** property is available in pre-release only. It lets you choose the color of unlit LEDs instead of the previous fixed dark gray.
+
+Example configurations:
 
 | Use Case | Min | Max | Sections |
 |----------|-----|-----|----------|
