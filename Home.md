@@ -34,7 +34,7 @@ A-Dash Studio is a Windows desktop application for designing and deploying custo
 | Device | Display | Chipset | Status |
 |--------|---------|---------|--------|
 | **Waveshare ESP32-S3 5"** (`A-DASH-5B`) | 5", 800×480 | ESP32-S3 | Released |
-| **Waveshare ESP32-S3 7"** (`A-DASH-7C`) | 7", 1024×600 | ESP32-S3 | Experimental |
+| **Waveshare ESP32-P4 7"** (`A-DASH-P4-7B`) | 7", 1024×600 | ESP32-P4 | Experimental (⚠️ pre-release) |
 | **Waveshare ESP32-P4 10.1"** (`A-DASH-P4`) | 10.1", 1280×800 | ESP32-P4 | Experimental |
 
 Experimental devices require enabling experimental features before their options appear in Studio. See [Experimental Features](#experimental-features).
@@ -561,7 +561,7 @@ Use this to recover from corrupted firmware or a partition layout change.
 1. Click **Flash FW** in the menu bar and select your device model.
 2. Studio downloads the latest firmware if needed and flashes automatically.
 
-> The 7" and P4 options require experimental features enabled. See [Experimental Features](#experimental-features).
+> The P4 7" and P4 10.1" options require experimental features enabled. See [Experimental Features](#experimental-features).
 
 ### Checking for Updates and Browsing Versions
 
@@ -727,8 +727,8 @@ The license is stored locally and does not need to be re-entered on each launch.
 Experimental features are functional but may change or be removed in future releases.
 
 **Currently experimental:**
-- Waveshare ESP32-S3 7" (`A-DASH-7C`) — Transfer, OTA, Flash
-- Waveshare ESP32-P4 10.1" (`A-DASH-P4`) — Transfer, OTA, Flash
+- Waveshare ESP32-P4 7" (`A-DASH-P4-7B`) — Transfer, OTA ⚠️ Pre-release (0.30.0.68)
+- Waveshare ESP32-P4 10.1" (`A-DASH-P4`) — Transfer, OTA
 - Round Gauge widget
 
 **To enable:** Click **Help → Updates**, check **Enable experimental features**, click **Save**, and restart Studio. The **Updates** button shows an amber indicator while active.
