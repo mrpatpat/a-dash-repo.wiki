@@ -80,14 +80,26 @@ C:\Program Files\A-Dash Studio\firmware\
 
 1. Connect the device to your PC with a data-capable USB cable.
 2. Launch A-Dash Studio.
-3. In the **status bar**, select the COM port and click **Connect**.
-4. The device indicator updates to show the detected device type.
+3. Studio automatically detects and connects to the device. The status bar shows **Trying [port]…** while scanning. Once identified, the device name and firmware version appear.
+4. If auto-discovery does not connect, select the COM port from the dropdown in the status bar and click **Connect** manually.
 
 Once connected you can transfer dashboards, stream logs, update firmware, and read/write device configuration.
 
+### Auto-Discovery ⚠️ Pre-release (0.30.0.71)
+
+> ⚠️ **This feature is available in pre-release only (0.30.0.71+).**
+
+Studio automatically discovers and connects to A-Dash devices without requiring manual port selection:
+
+- **On launch:** Studio tries the last successfully connected COM port immediately. If the device is found, it connects and shows the device name in the status bar.
+- **On plug-in:** When a new COM port appears (device plugged in), Studio tries to connect to it automatically.
+- **Status messages:** The device indicator shows **Trying [port]…** during an attempt and **Please connect a device** if no device is found.
+- **Manual override:** You can always select a specific COM port from the dropdown and click **Connect** to override auto-discovery.
+- **After disconnect:** If you click **Disconnect**, Studio does not auto-reconnect to that port until the device is unplugged and reconnected.
+
 ### Auto-Reconnection
 
-If the device disconnects, Studio automatically retries the last known COM port up to 15 times at 2-second intervals. If reconnection fails, an alert is shown.
+If the device disconnects unexpectedly (e.g. cable pulled), Studio detects the port disappearance and returns to the idle state. When the device is plugged back in, the new port is detected and Studio reconnects automatically (see [Auto-Discovery](#auto-discovery) above).
 
 ### Troubleshooting Connection Issues
 
@@ -273,6 +285,8 @@ Displays a value as a 270° arc. Same properties as Bar Gauge, plus:
 | **Arc Color** | Color of the filled arc |
 | **Show Labels** | Show min/max labels at arc endpoints |
 
+> The arc is display-only. Touching or tapping the arc on the device screen does not change the value.
+
 ### LED Strip
 
 A row of LEDs that fill left-to-right proportionally between min and max.
@@ -419,7 +433,7 @@ A **Device Instance** links a CAN device to your project. You can have multiple 
 
 | Protocol | Description |
 |----------|-------------|
-| `generic_obd2` | OBD-II over CAN (UDS/OBD) |
+| `generic_obd2` | OBD-II over ISO-TP (ISO 15765-2) — supports multi-frame UDS/OBD2 responses ⚠️ Pre-release (0.30.0.71+) |
 | `ecumaster_emublack` | ECUmaster EMU Black |
 | `maxxecu` | MaxxECU |
 | `megasquirt` | MegaSquirt |
@@ -430,6 +444,8 @@ A **Device Instance** links a CAN device to your project. You can have multiple 
 | `vw_pq` | Volkswagen Group PQ platform (Golf 5/6, Passat B6/B7, etc.) |
 | `hardwireelectronics_pdm` | Hardwire Electronics PDM |
 | `adash_can_io_extender` | A-Dash CAN I/O Extender |
+
+> ⚠️ **Pre-release feature (0.30.0.71+):** The `generic_obd2` protocol now uses proper **ISO-TP (ISO 15765-2)** framing. This improves compatibility with ECUs that require multi-frame OBD2/UDS responses and resolves issues where some OBD2 signals were not decoded correctly.
 
 ### Custom CAN Protocol
 
